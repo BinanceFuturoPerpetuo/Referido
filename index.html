@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobres Rojos Binance & Palabra del Día (WOTD)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #070b14;
+            color: #ffffff;
+            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .main-container {
+            width: 100%;
+            max-width: 540px;
+            background: rgba(12, 18, 30, 0.95);
+            border: 1.5px solid #00ff88;
+            border-radius: 16px;
+            padding: 28px 24px;
+            box-shadow: 0 0 28px rgba(0, 255, 136, 0.18);
+            text-align: center;
+        }
+        .badge-top {
+            display: inline-block;
+            background: rgba(0, 240, 255, 0.12);
+            color: #00f0ff;
+            border: 1px solid rgba(0, 240, 255, 0.4);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 14px;
+        }
+        h1 {
+            font-size: 1.7rem;
+            color: #ffe600;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
+        .subtitle {
+            font-size: 0.92rem;
+            color: #b8c7d9;
+            line-height: 1.5;
+            margin-bottom: 22px;
+        }
+        .wotd-box {
+            background: rgba(0, 255, 136, 0.08);
+            border: 1.5px solid #00ff88;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 22px;
+        }
+        .wotd-label {
+            font-size: 0.78rem;
+            color: #00ff88;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+        }
+        .wotd-word {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: #ffffff;
+            letter-spacing: 3px;
+            margin: 6px 0;
+            text-shadow: 0 0 12px rgba(0, 255, 136, 0.5);
+        }
+        .wotd-theme {
+            font-size: 0.8rem;
+            color: #9fb3c8;
+        }
+        .uid-box {
+            background: rgba(7, 11, 20, 0.75);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 22px;
+        }
+        .uid-box input {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 8px;
+            border: 1.5px solid #00f0ff;
+            background: #0a101d;
+            color: #ffffff;
+            font-size: 1rem;
+            text-align: center;
+            margin-bottom: 12px;
+            outline: none;
+        }
+        .uid-box input::placeholder {
+            color: #6c8096;
+        }
+        .btn-verify {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(90deg, #00ff88, #00f0ff);
+            color: #050a12;
+            font-size: 1rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        .btn-verify:hover {
+            opacity: 0.9;
+        }
+        #resultado-uid {
+            margin-top: 14px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: #ffe600;
+            min-height: 22px;
+        }
+        .lista-codigos {
+            list-style: none;
+            margin-top: 10px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 8px;
+        }
+        .lista-codigos li {
+            background: #0d1626;
+            border: 1px solid #00ff88;
+            color: #ffffff;
+            padding: 8px;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            user-select: all;
+        }
+        .register-box {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 18px;
+            margin-top: 10px;
+        }
+        .register-box p {
+            font-size: 0.88rem;
+            color: #b8c7d9;
+            margin-bottom: 12px;
+        }
+        .btn-binance {
+            display: inline-block;
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            background: #fcd535;
+            color: #181a20;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 0.98rem;
+            margin-bottom: 14px;
+        }
+        .btn-binance:hover {
+            background: #f0b90b;
+        }
+        .banner-clean {
+            width: 100%;
+            border-radius: 10px;
+            border: 1px solid rgba(252, 213, 53, 0.35);
+            margin-top: 6px;
+            display: block;
+            transition: transform 0.2s;
+        }
+        .banner-clean:hover {
+            transform: scale(1.01);
+        }
+        .disclaimer {
+            margin-top: 18px;
+            font-size: 0.72rem;
+            color: #7a8fa6;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-container">
+    <div class="badge-top">COMUNIDAD CRIPTO & TRADING • +18</div>
+    <h1>🧧 SOBRES ROJOS BINANCE</h1>
+    <p class="subtitle">
+        Verifica si tu UID de Binance pertenece a nuestra comunidad de referidos y consulta los códigos disponibles del día.
+    </p>
+
+    <!-- PALABRA DEL DÍA (WOTD) -->
+    <div class="wotd-box">
+        <div class="wotd-label">🔄 Solución Palabra del Día (WOTD)</div>
+        <div class="wotd-word" id="wotd-palabra">CONVERT</div>
+        <div class="wotd-theme">Temática: TradFi Products on Binance (7 letras)</div>
+    </div>
+
+    <!-- VERIFICADOR DE UID -->
+    <div class="uid-box">
+        <input type="text" id="uidInput" placeholder="Ingresa tu UID de Binance (ej: 123456789)" maxlength="15">
+        <button class="btn-verify" onclick="verificarUID()">🔎 VERIFICAR UID</button>
+        <div id="resultado-uid"></div>
+    </div>
+
+    <!-- REGISTRO BINANCE -->
+    <div class="register-box">
+        <p>¿Todavía no tienes cuenta? Regístrate utilizando nuestro enlace oficial de invitación:</p>
+        <a href="https://www.binance.com/register?ref=FUTUROPERPET" target="_blank" rel="noopener noreferrer" class="btn-binance">
+            Crear cuenta en Binance (hasta un 50 % de descuento en comisiones)
+        </a>
+        <!-- Imagen convertida en enlace -->
+        <a href="https://www.binance.com/register?ref=FUTUROPERPET" target="_blank" rel="noopener noreferrer">
+            <img src="./Gemini_Generated_Image_f11umgf11umgf11u.jpg" alt="Sobres Rojos Binance" class="banner-clean">
+        </a>
+    </div>
+
+    <div class="disclaimer">
+        ⚠️ <strong>Aviso importante:</strong> Esta web tiene fines exclusivamente informativos y comunitarios. No constituye asesoramiento financiero ni promesa de rentabilidad. Operar con criptoactivos conlleva alto riesgo de pérdida.
+    </div>
+</div>
+
+<script>
+    const HASHES_AUTORIZADOS = [
+        '174b6365009ec0911d589c000ec532b98a8e9f5d9379781f41a9dda1ee660243', 
+        '6c30b5e360704d9d907730274d05dd1029f6fd705af21f7640c53f02435d8d8e', 
+        '8c002949470a58af56b6969135cc0f5a520d65f41ccf9cbfa7c74cdb238d0b3c', 
+        'a11e774d2b63004df88152a22fdaa667103f2e45f2044e67f4bf1500b0e6e0c9', 
+        '17da7df2d7f04105f6f77cdff06cddf7076255eff2bf6ad52825444d5c14c18e', 
+        '882abd8faba48465158484bfb2916e6a174fe16659a40e0d2e3ce09a913b0440', 
+        '1be333cb713ab6996188323ab76847ea44f3eeba7abf8a1bf188fa6cc799e48b', 
+        'aa17b400bc7928078a64a14875fe5e0f0823c3f1e89d39660be025ebacd98870', 
+        '0fa5467b8fdd9ff16ba20ff5b8e2cbd170323058ee628c1ffc13efb857be2bb6', 
+        '7f68ed839699433c7b996d2e23c4b13fbd3a3f69f267727b5f781cbecb2e26b6', 
+        '9c0be5d2a67a6ba60e1588a742a5c6a9be02422b8a4574e7e7b3fed216c22a96', 
+        'ddcc197556ad1cab933b8bb67409c560839a1abdca334b2750d74f2b23e0a3d4', 
+        'e761afb9327901b07211f393135ec37dc5e879d831bfed40355dcf5d57f9095b', 
+        '6332c86f2ea0f3dd335dc8648b509bf5f8daf4fb08a3af75cd12d9ee0bb46120', 
+        'fa050c8202a0ea38c981a3ade79b82ed355b587b0648d985c448614222936eb5', 
+        'ef9e00e77bde9ba6f7cccd0b8799386c15f6cb8fb8938ebc2871c6b66a5c6178', 
+        '683805736bb66449646f8d196b175a4acd0fe0b000451ba0c5d339457cc25a45', 
+        'cbcbe09e98f1939bb8a8b3d6923f7b85eda677b057f7861f8b9c6ad60d823179', 
+        'eb94b09634a902006c13129a0fad242f5e23ed6cf10e4a27a57c398677d839b3', 
+        'aaa8afc3906257d58a0526746dd3e791beb65680b3cf0cb9a30571e9c30e0358',
+        'b53a4d660e698edd9f8eda9f6c05ec8ff2d43a202995037310a0de848121f51a'
+    ];
+
+    const CODIGOS_BASE64 = [
+        "Uko1SVJFV0w=",
+        "RExNOUhDTFk=",
+        "QlFaMDZMUko=",
+        "MkY5SlQ2M08=",
+        "S0RNWVdMUE8=",
+        "R1IwNFEzRTA=",
+        "SjM2NTRHMUQ=",
+        "WDg5MldaOTY=",
+        "WU9QWjAwRE8=",
+        "SUtIRDdKME4=",
+        "VDkwVkVWRTg=",
+        "Q1NDMURZUFk=",
+        "RVNUSkdEMlc=",
+        "TVhDMVdDMkg=",
+        "N1ozSzRHVlM=",
+        "UFhaNVpQQVU=",
+        "NzU3UDZMTE8="
+    ];
+
+    function sha256(ascii) {
+        function rightRotate(value, amount) {
+            return (value >>> amount) | (value << (32 - amount));
+        }
+        var mathPow = Math.pow;
+        var maxWord = mathPow(2, 32);
+        var lengthProperty = 'length';
+        var i, j;
+        var result = '';
+        var words = [];
+        var asciiBitLength = ascii[lengthProperty] * 8;
+        var hash = sha256.h = sha256.h || [];
+        var k = sha256.k = sha256.k || [];
+        var primeCounter = k[lengthProperty];
+        var isComposite = {};
+        for (var candidate = 2; primeCounter < 64; candidate++) {
+            if (!isComposite[candidate]) {
+                for (i = 0; i < 313; i += candidate) {
+                    isComposite[i] = candidate;
+                }
+                hash[primeCounter] = (mathPow(candidate, .5) * maxWord) | 0;
+                k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+            }
+        }
+        ascii += '\x80';
+        while (ascii[lengthProperty] % 64 - 56) ascii += '\x00';
+        for (i = 0; i < ascii[lengthProperty]; i++) {
+            j = ascii.charCodeAt(i);
+            if (j >> 8) return;
+            words[i >> 2] |= j << ((3 - i) % 4) * 8;
+        }
+        words[words[lengthProperty]] = ((asciiBitLength / maxWord) | 0);
+        words[words[lengthProperty]] = (asciiBitLength);
+        for (j = 0; j < words[lengthProperty];) {
+            var w = words.slice(j, j += 16);
+            var oldHash = hash;
+            hash = hash.slice(0, 8);
+            for (i = 0; i < 64; i++) {
+                var w15 = w[i - 15], w2 = w[i - 2];
+                var a = hash[0], e = hash[4];
+                var temp1 = hash[7]
+                    + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25))
+                    + ((e & hash[5]) ^ ((~e) & hash[6]))
+                    + k[i]
+                    + (w[i] = (i < 16) ? w[i] : (
+                        w[i - 16]
+                        + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3))
+                        + w[i - 7]
+                        + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))
+                    ) | 0);
+                var temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22))
+                    + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+                hash = [(temp1 + temp2) | 0].concat(hash);
+                hash[4] = (hash[4] + temp1) | 0;
+            }
+            for (i = 0; i < 8; i++) {
+                hash[i] = (hash[i] + oldHash[i]) | 0;
+            }
+        }
+        for (i = 0; i < 8; i++) {
+            for (j = 3; j + 1; j--) {
+                var b = (hash[i] >> (j * 8)) & 255;
+                result += ((b < 16) ? 0 : '') + b.toString(16);
+            }
+        }
+        return result;
+    }
+
+    function verificarUID() {
+        const uid = document.getElementById('uidInput').value.trim();
+        const res = document.getElementById('resultado-uid');
+
+        if (!uid || !/^\d{6,12}$/.test(uid)) {
+            res.style.color = "#ff0055";
+            res.textContent = "⚠️ Por favor, ingresa un UID numérico válido de Binance.";
+            return;
+        }
+
+        const uidHash = sha256(uid);
+
+        if (HASHES_AUTORIZADOS.includes(uidHash)) {
+            res.style.color = "#00ff66";
+            const listaHTML = CODIGOS_BASE64.map(b64 => `<li>${atob(b64)}</li>`).join('');
+            res.innerHTML = `✅ UID verificado. Códigos disponibles:<ul class="lista-codigos">${listaHTML}</ul>`;
+        } else {
+            res.style.color = "#ffe600";
+            res.textContent = "ℹ️ UID no encontrado en la lista. Regístrate con el enlace de abajo para participar.";
+        }
+    }
+</script>
+
+</body>
+</html>
