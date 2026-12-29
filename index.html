@@ -79,6 +79,20 @@
         .wotd-theme {
             font-size: 0.8rem;
             color: #9fb3c8;
+            margin-bottom: 12px;
+        }
+        .media-frame {
+            width: 100%;
+            border-radius: 10px;
+            border: 1px solid rgba(0, 240, 255, 0.35);
+            background: #050a12;
+            display: block;
+            overflow: hidden;
+        }
+        .media-caption {
+            font-size: 0.76rem;
+            color: #9fb3c8;
+            margin-top: 8px;
         }
         .uid-box {
             background: rgba(7, 11, 20, 0.75);
@@ -142,6 +156,31 @@
             letter-spacing: 1px;
             user-select: all;
         }
+        .sobres-box {
+            background: rgba(255, 230, 0, 0.05);
+            border: 1px solid rgba(252, 213, 53, 0.35);
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 20px;
+        }
+        .sobres-title {
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: #ffe600;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+        .banner-clean {
+            width: 100%;
+            border-radius: 10px;
+            border: 1px solid rgba(252, 213, 53, 0.35);
+            display: block;
+            transition: transform 0.2s;
+        }
+        .banner-clean:hover {
+            transform: scale(1.01);
+        }
         .register-box {
             border-top: 1px solid rgba(255, 255, 255, 0.1);
             padding-top: 18px;
@@ -167,17 +206,6 @@
         .btn-binance:hover {
             background: #f0b90b;
         }
-        .banner-clean {
-            width: 100%;
-            border-radius: 10px;
-            border: 1px solid rgba(252, 213, 53, 0.35);
-            margin-top: 6px;
-            display: block;
-            transition: transform 0.2s;
-        }
-        .banner-clean:hover {
-            transform: scale(1.01);
-        }
         .disclaimer {
             margin-top: 18px;
             font-size: 0.72rem;
@@ -195,11 +223,17 @@
         Verifica si tu UID de Binance pertenece a nuestra comunidad de referidos y consulta los códigos disponibles del día.
     </p>
 
-    <!-- PALABRA DEL DÍA (WOTD) -->
+    <!-- PALABRA DEL DÍA (WOTD) + VIDEO DIARIO -->
     <div class="wotd-box">
         <div class="wotd-label">🔄 Solución Palabra del Día (WOTD)</div>
         <div class="wotd-word" id="wotd-palabra">CONVERT</div>
         <div class="wotd-theme">Temática: TradFi Products on Binance (7 letras)</div>
+
+        <video id="wotdVideo" class="media-frame" controls playsinline preload="metadata">
+            <source src="./wotd.mp4" type="video/mp4">
+            Tu navegador no soporta reproducción de video HTML5.
+        </video>
+        <div id="wotdVideoStatus" class="media-caption">Video diario WOTD: sube o reemplaza <code>wotd.mp4</code> en la raíz del repo.</div>
     </div>
 
     <!-- VERIFICADOR DE UID -->
@@ -209,15 +243,25 @@
         <div id="resultado-uid"></div>
     </div>
 
-    <!-- REGISTRO BINANCE -->
+    <!-- IMAGEN DE SOBRES ROJOS -->
+    <div class="sobres-box">
+        <div class="sobres-title">🎁 Sobres Rojos de la Comunidad</div>
+        <a href="https://www.binance.com/register?ref=FUTUROPERPET" target="_blank" rel="noopener noreferrer">
+            <img src="./sobres-rojos.jpg" alt="Sobres Rojos Binance" class="banner-clean" onerror="this.style.display='none';">
+        </a>
+    </div>
+
+    <!-- REGISTRO BINANCE CON VIDEO -->
     <div class="register-box">
         <p>¿Todavía no tienes cuenta? Regístrate utilizando nuestro enlace oficial de invitación:</p>
         <a href="https://www.binance.com/register?ref=FUTUROPERPET" target="_blank" rel="noopener noreferrer" class="btn-binance">
             Crear cuenta en Binance (hasta un 50 % de descuento en comisiones)
         </a>
-        <!-- Imagen convertida en enlace -->
         <a href="https://www.binance.com/register?ref=FUTUROPERPET" target="_blank" rel="noopener noreferrer">
-            <img src="./Gemini_Generated_Image_f11umgf11umgf11u.jpg" alt="Sobres Rojos Binance" class="banner-clean">
+            <video class="media-frame" autoplay muted loop playsinline controls preload="metadata">
+                <source src="./referido.mp4" type="video/mp4">
+                Tu navegador no soporta reproducción de video HTML5.
+            </video>
         </a>
     </div>
 
@@ -270,6 +314,24 @@
         "UFhaNVpQQVU=",
         "NzU3UDZMTE8="
     ];
+
+    // Evita caché agresivo de GitHub Pages en el video diario de WOTD
+    (function configurarVideoDiario() {
+        const video = document.getElementById('wotdVideo');
+        const status = document.getElementById('wotdVideoStatus');
+        if (!video) return;
+        const source = video.querySelector('source');
+        if (source) {
+            const hoy = new Date().toISOString().slice(0, 10);
+            source.src = `./wotd.mp4?v=${hoy}`;
+            video.load();
+        }
+        video.addEventListener('error', () => {
+            if (status) {
+                status.textContent = 'Aún no se cargó wotd.mp4 para hoy.';
+            }
+        });
+    })();
 
     function sha256(ascii) {
         function rightRotate(value, amount) {
